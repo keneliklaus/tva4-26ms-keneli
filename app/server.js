@@ -65,7 +65,19 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204);
     return res.end();
   }
-
+  // PATCH /api/notes/:id – muuda märke teksti  { "text": "..." }
+  if (idMatch && req.method === 'PATCH') {
+    try {
+      const { text } = await readJson(req);
+      if (!text) return send(res, 400, { error: 'väli "text" puudub' });
+      const note = notes.find((n) => n.id === Number(idMatch[1]));
+      if (!note) return send(res, 404, { error: 'ei leitud' });
+      note.text = String(text);
+      return send(res, 200, note);
+    } catch {
+      return send(res, 400, { error: 'vigane JSON' });
+    }
+  }
   send(res, 404, { error: 'ei leitud' });
 });
 
