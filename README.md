@@ -17,3 +17,17 @@ päringud rakendusele pordil 3013.
   ja `/api/health` andis 502.
 
 Lühidalt: 404 on "seda asja pole", 502 on "server töötab, aga rakendus tema taga on maas".
+
+## Minu deploy teekond
+
+```mermaid
+flowchart LR
+    A[Minu arvuti] -->|git push| B[GitHub haru]
+    B -->|Pull Request| C{CI: html-kontroll}
+    C -->|punane| B
+    C -->|roheline| D[Merge main harusse]
+    D --> E[GitHub Actions: deploy]
+    E -->|rsync üle SSH| F[Server]
+    F --> G[Nginx]
+    G --> H[Brauser]
+```
