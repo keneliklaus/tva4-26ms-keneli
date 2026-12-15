@@ -12,9 +12,17 @@ async function laeKirjed() {
     if (!vastus.ok) throw new Error(vastus.status);
     const andmed = await vastus.json();
     kirjed.innerHTML = '';
-    for (const k of andmed.slice(-5).reverse()) {
+        for (const k of andmed.slice(-5).reverse()) {
       const li = document.createElement('li');
-      li.textContent = k.text;
+      li.textContent = k.text + ' ';
+      const nupp = document.createElement('button');
+      nupp.type = 'button';
+      nupp.textContent = 'Kustuta';
+      nupp.addEventListener('click', async () => {
+        await fetch(API + '/' + k.id, { method: 'DELETE' });
+        laeKirjed();
+      });
+      li.append(nupp);
       kirjed.append(li);
     }
   } catch (e) {
