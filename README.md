@@ -30,6 +30,8 @@ flowchart LR
     E -->|rsync üle SSH| F[Server]
     F --> G[Nginx]
     G --> H[Brauser]
+        G --> H[Brauser]
+```
 
 ## Miks märkmed kaovad taaskäivitusega?
 
