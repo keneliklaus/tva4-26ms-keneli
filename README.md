@@ -30,4 +30,18 @@ flowchart LR
     E -->|rsync üle SSH| F[Server]
     F --> G[Nginx]
     G --> H[Brauser]
-```
+
+## Miks märkmed kaovad taaskäivitusega?
+
+Rakendus hoiab märkmeid muutujas (`let notes = [...]`), see tähendab arvuti **mälus**.
+Mälu kuulub töötavale protsessile. Kui teenus taaskäivitub (`systemctl --user restart notes`,
+igal deploy'l või serveri taaskäivitusel), protsess lõpeb ja mälu tühjeneb. Käivitudes
+loob rakendus alguses uuesti ainult ühe märkme "Tere, maailm!".
+
+**Kuidas parandada:** märkmed tuleb salvestada püsivalt, näiteks JSON-faili või
+andmebaasi (SQLite, PostgreSQL). Rakendus loeb käivitamisel märkmed failist ja
+kirjutab faili iga muudatuse (POST, PATCH, DELETE) järel.
+
+**Oluline detail:** deploy kasutab `rsync --delete ./app/`, mis kustutab serveris
+kõik, mida repos ei ole. Kui salvestan faili kausta `app/`, kustutaks iga deploy
+selle ära. Seetõttu peab andmefail olema `app/` kaustast väljas, näiteks `~/data/notes.json`.
